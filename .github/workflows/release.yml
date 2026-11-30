@@ -60,7 +60,7 @@ jobs:
         run: |
           helm package -u --version "${{ steps.meta.outputs.tag }}" ${{ matrix.helm_path }}
 
-          echo "${{ secrets.GITHUB_TOKEN }}" | helm registry login ghcr.io -u ${{ github.actor }} --password-stdin
+          echo "${{ secrets.GITHUB_TOKEN }}" | helm registry login ghcr.io -u '${{ github.repository_owner }}' --password-stdin
 
           CHART_FILE=$(ls *.tgz | head -n 1)
           helm push $CHART_FILE oci://ghcr.io/${{ github.repository_owner }}/charts
