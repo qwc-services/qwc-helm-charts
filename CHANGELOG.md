@@ -2,6 +2,37 @@
 
 All notable changes to this chart and subcharts will be documented in this file.
 
+## **3.2.1** - 2026-12-22
+
+### Added
+
+- *Config-service*:
+  - Add envExtra support
+  - Add startup probe
+
+### Documentation
+
+- *no scope*:
+  - Rename QWC2 to QWC
+
+### Fixed
+
+- *Config-service*:
+  - Fix non root permission
+  - Make deployement command configurable
+  - Config was generated each time due to bad path
+
+- *Qgis-server*:
+  - Set user as default in Dockerfile
+
+- *Qwc-db*:
+  - Wait-for-db does no wait for $dbPort
+
+### Ci
+
+- *no scope*:
+  - Do not push to ghcr as "github.actor" but as "github.repository_owner".
+
 ## **3.2.0** - 2026-11-20
 
 ### Added
