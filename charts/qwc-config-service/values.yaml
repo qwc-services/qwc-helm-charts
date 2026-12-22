@@ -22,33 +22,23 @@ service:
   type: ClusterIP
   port: 80
 
-# livenessProbe:
-#   # exec:
-#   #   command:
-#   #     - sh
-#   #     - "-c"
-#   #     - |
-#   #       'ps ax -o pid,comm | grep -qi uwsgi'
-#   # successThreshold: 1
-#   # failureThreshold: 2
-#   httpGet:
-#     path: /maps?tenant=default
-#     port: http-9090
-#   initialDelaySeconds: 20
-#   periodSeconds: 30
+startupProbe:
+  httpGet:
+    path: /healthz
+    port: http-9090
+  initialDelaySeconds: 10
+  periodSeconds: 20
+  timeoutSeconds: 2
+  failureThreshold: 6
 
-# readinessProbe:
-#   httpGet:
-#     path: /maps?tenant=default
-#     port: http-9090
-#   initialDelaySeconds: 20
-#   periodSeconds: 20
 livenessProbe:
   httpGet:
     path: /healthz
     port: http-9090
   initialDelaySeconds: 30
   periodSeconds: 30
+  timeoutSeconds: 2
+  failureThreshold: 3
 
 readinessProbe:
   httpGet:
@@ -56,6 +46,8 @@ readinessProbe:
     port: http-9090
   initialDelaySeconds: 20
   periodSeconds: 20
+  timeoutSeconds: 2
+  failureThreshold: 3
 
 apiGatewayHostname: ""
 
