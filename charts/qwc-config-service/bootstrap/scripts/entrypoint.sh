@@ -55,7 +55,7 @@ else
 fi
 
 # When bootstrap is done and no config was never generated, generate first one.
-if [ ! -f "${OUTPUT_CONFIG_PATH}/adminGuiConfig.json" ]; then
+if [ ! -f "${OUTPUT_CONFIG_PATH}/default/adminGuiConfig.json" ]; then
   generate_config "${INPUT_CONFIG_PATH}" "${OUTPUT_CONFIG_PATH}"
 fi
 
