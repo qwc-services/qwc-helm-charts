@@ -134,7 +134,7 @@ spec:
               readOnly: true
 
             - name: vol-qwc-app
-              mountPath: /qwc
+              mountPath: /qwc2
               readOnly: false
 
       volumes:
