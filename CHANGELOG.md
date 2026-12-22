@@ -2,6 +2,13 @@
 
 All notable changes to this chart and subcharts will be documented in this file.
 
+## **3.2.2** - 2026-12-22
+
+### Fixed
+
+- *no scope*:
+  - Partial revert of renaming qwc2 to qwc
+
 ## **3.2.1** - 2026-12-22
 
 ### Added
