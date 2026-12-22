@@ -130,12 +130,9 @@ spec:
           {{- end }}
 
           command:
-            - 'sh'
-            - '-c'
-            - |
-              apk add bash envsubst
-              ls -alF $INPUT_CONFIG_PATH/
-              bash -c $INPUT_CONFIG_PATH/entrypoint.sh
+          {{- with .Values.command }}
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
 
       initContainers:
       {{- with .Values.initContainers }}
